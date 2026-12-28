@@ -1,0 +1,35 @@
+# Copied to Zivyaa-HealthTech/zivyaa-cpaas-java as .github/workflows/release.yml by scripts/sdks-mirror.sh.
+# A tag vX.Y.Z publishes in.zivyaa:cpaas X.Y.Z to Maven Central through the Central Portal
+# (central.sonatype.org/publish/publish-portal-maven). Maven Central has no tokenless road: it takes a Portal user token
+# and a PGP signature on every file (central.sonatype.org/publish/requirements/gpg). The four secrets live only in this
+# repository's environment "central" (Settings → Environments), never in a file or a chat:
+#   CENTRAL_TOKEN_USERNAME, CENTRAL_TOKEN_PASSWORD (central.sonatype.com → View Account → Generate User Token),
+#   GPG_PRIVATE_KEY (the primary key, ASCII-armoured; its public half on keys.openpgp.org), GPG_PASSPHRASE.
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: central
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          server-id: central
+          server-username: CENTRAL_TOKEN_USERNAME
+          server-password: CENTRAL_TOKEN_PASSWORD
+          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase: GPG_PASSPHRASE
+      - name: the tag is the package's version
+        run: test "v$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout)" = "$GITHUB_REF_NAME"
+      - run: mvn -B -P release deploy
+        env:
+          CENTRAL_TOKEN_USERNAME: ${{ secrets.CENTRAL_TOKEN_USERNAME }}
+          CENTRAL_TOKEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
