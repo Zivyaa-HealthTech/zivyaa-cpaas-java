@@ -35,7 +35,7 @@ import org.json.JSONObject;
  * </pre>
  */
 public final class Zivyaa extends Resources {
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.1.1";
     /** A longer wait than this is yours to decide on: the refusal is given to you, with retryAfter. */
     private static final int LONGEST_WAIT = 60;
     private final String key, base;

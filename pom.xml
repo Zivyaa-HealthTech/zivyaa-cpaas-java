@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>in.zivyaa</groupId>
   <artifactId>cpaas</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <packaging>jar</packaging>
   <name>Zivyaa CPaaS for Java</name>
   <description>Email and WhatsApp from your own server</description>

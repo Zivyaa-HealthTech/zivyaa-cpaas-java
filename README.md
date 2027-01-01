@@ -6,7 +6,7 @@ Email and WhatsApp from your own server. Java 17 or newer; the only other packag
 <dependency>
   <groupId>in.zivyaa</groupId>
   <artifactId>cpaas</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
 </dependency>
 ```
 
